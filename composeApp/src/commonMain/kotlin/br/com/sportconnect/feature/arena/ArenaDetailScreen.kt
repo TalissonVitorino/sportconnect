@@ -28,6 +28,9 @@ import androidx.compose.runtime.LaunchedEffect
 import org.koin.compose.koinInject
 import br.com.sportconnect.core.data.local.ArenaPhotoStore
 import br.com.sportconnect.core.designsystem.component.scAlignTextButtonStart
+import br.com.sportconnect.core.designsystem.component.scSharedBounds
+import br.com.sportconnect.core.designsystem.component.sharedArenaTitleKey
+import br.com.sportconnect.core.designsystem.component.sharedArenaPhotoKey
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -217,6 +220,7 @@ private fun Gallery(state: ArenaDetailUiState.Content, onBack: () -> Unit, round
     Box(
         Modifier.fillMaxWidth().aspectRatio(16f / 9f)
             .then(if (rounded) Modifier.clip(MaterialTheme.shapes.extraLarge) else Modifier)
+            .scSharedBounds(sharedArenaPhotoKey(state.detail.arena.id))
             .testTag("arena_gallery"),
     ) {
         // E9: fotos enviadas pela arena (carrossel); sem fotos, o desenho da quadra (e sem contador falso).
@@ -265,7 +269,7 @@ private fun ArenaInfo(state: ArenaDetailUiState.Content, actions: ArenaDetailAct
     val share = rememberShareActions()
     Column(Modifier.padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(16.dp))
-        Text(a.nome, style = t.headlineMedium, color = c.onSurface, maxLines = 2, modifier = Modifier.semantics { heading() })
+        Text(a.nome, style = t.headlineMedium, color = c.onSurface, maxLines = 2, modifier = Modifier.scSharedBounds(sharedArenaTitleKey(a.id)).semantics { heading() })
         Spacer(Modifier.height(4.dp))
         Text("${a.endereco.resumo} · ${a.endereco.cidade}", style = t.bodyMedium, color = c.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))

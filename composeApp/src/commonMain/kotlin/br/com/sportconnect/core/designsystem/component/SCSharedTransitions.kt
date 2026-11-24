@@ -23,6 +23,12 @@ val LocalSCNavAnimatedScope = compositionLocalOf<AnimatedVisibilityScope?> { nul
 /** Chave do titulo do jogo: o mesmo texto no card (Home/Meus jogos) e no cabecalho do detalhe. */
 fun sharedGameTitleKey(gameId: String) = "game-title-$gameId"
 
+/** Chave do titulo da arena: o mesmo texto no card (Explorar/Home) e no cabecalho do detalhe da arena. */
+fun sharedArenaTitleKey(arenaId: String) = "arena-title-$arenaId"
+
+/** Chave da foto da arena: a mesma imagem no card (Explorar) e na galeria do detalhe da arena. */
+fun sharedArenaPhotoKey(arenaId: String) = "arena-photo-$arenaId"
+
 /**
  * Elemento compartilhado entre telas: o mesmo conteudo "viaja" de uma tela para a outra.
  * Sem escopo (previews, testes, telas fora do NavHost) ou com "reduzir movimento", nao faz nada.

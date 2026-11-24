@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.sportconnect.core.designsystem.component.SCGameCard
 import br.com.sportconnect.core.designsystem.component.SCGameCardVariant
+import br.com.sportconnect.core.designsystem.component.sharedGameTitleKey
 import br.com.sportconnect.core.domain.repository.AuthRepository
 import br.com.sportconnect.core.domain.usecase.GetOpenGamesUseCase
 import br.com.sportconnect.core.model.Jogo
@@ -60,6 +61,7 @@ fun OpenGameCard(jogo: Jogo, now: Instant, onClick: () -> Unit, modifier: Modifi
         ),
         onClick = onClick,
         variant = SCGameCardVariant.Open,
+        sharedTitleKey = sharedGameTitleKey(jogo.id),
         modifier = modifier.testTag("open_game_${jogo.id}"),
     )
 }

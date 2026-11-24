@@ -95,6 +95,8 @@ fun SCCourtCard(
     variant: SCCourtCardVariant = SCCourtCardVariant.List,
     onSlotClick: ((SlotUi) -> Unit)? = null,
     ownerAction: SCAction? = null,
+    sharedTitleKey: String? = null,
+    sharedPhotoKey: String? = null,
 ) {
     val c = SportConnectTheme.colors
     val t = MaterialTheme.typography
@@ -119,9 +121,9 @@ fun SCCourtCard(
                 Modifier.padding(12.dp).heightIn(min = 96.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CourtImage(court.photo, mainSport, Modifier.width(96.dp).height(96.dp).clip(SCShape.small))
+                CourtImage(court.photo, mainSport, Modifier.width(96.dp).height(96.dp).clip(SCShape.small).scSharedBounds(sharedPhotoKey))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(court.arenaName, style = t.titleMedium, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { contentDescription = headline })
+                    Text(court.arenaName, style = t.titleMedium, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.scSharedBounds(sharedTitleKey).semantics { contentDescription = headline })
                     Text("${court.courtName} · ${court.detailsLabel}", style = t.bodyMedium, color = c.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics { })
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                         court.sports.take(4).forEach { SCSportChip(it, variant = SCSportChipVariant.Compact) }
@@ -138,7 +140,7 @@ fun SCCourtCard(
                 // C6: 16:9 ocupava ~50% da tela no celular (1 resultado por vez). 2.4:1 mostra ~2 cards.
                 // T4: em telas largas a proporcao passava de 250 dp de altura; limita a 180 dp sem estreitar.
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
-                Box(Modifier.fillMaxWidth().height(minOf(maxWidth / 2.4f, 180.dp))) {
+                Box(Modifier.fillMaxWidth().height(minOf(maxWidth / 2.4f, 180.dp)).scSharedBounds(sharedPhotoKey)) {
                     CourtImage(court.photo, mainSport, Modifier.fillMaxWidth().fillMaxHeight())
                     if (court.distanceLabel != null) {
                         Row(
@@ -155,7 +157,7 @@ fun SCCourtCard(
                 }
                 }
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(court.arenaName, style = t.titleMedium, color = c.onSurface, modifier = Modifier.semantics { contentDescription = headline })
+                    Text(court.arenaName, style = t.titleMedium, color = c.onSurface, modifier = Modifier.scSharedBounds(sharedTitleKey).semantics { contentDescription = headline })
                     Text("${court.courtName} · ${court.detailsLabel}", style = t.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics { })
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

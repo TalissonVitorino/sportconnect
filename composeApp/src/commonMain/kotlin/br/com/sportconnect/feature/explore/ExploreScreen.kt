@@ -6,6 +6,8 @@ import androidx.compose.runtime.LaunchedEffect
 import br.com.sportconnect.core.data.local.ArenaPhotoStore
 import br.com.sportconnect.core.designsystem.component.SCSportChipVariant
 import br.com.sportconnect.core.designsystem.component.SCSportChip
+import br.com.sportconnect.core.designsystem.component.sharedArenaTitleKey
+import br.com.sportconnect.core.designsystem.component.sharedArenaPhotoKey
 import br.com.sportconnect.core.designsystem.theme.LocalSCClock
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyColumn
@@ -503,6 +505,8 @@ private fun CourtResultCard(r: CourtResult, actions: ExploreActions, wc: WidthCl
         onClick = { actions.openArena(r.arena.arena.id) },
         onSlotClick = { actions.pickSlot(it.id) },
         variant = variant,
+        sharedTitleKey = sharedArenaTitleKey(r.arena.arena.id),
+        sharedPhotoKey = sharedArenaPhotoKey(r.arena.arena.id),
         modifier = Modifier.fillMaxWidth().testTag("explore_court_card_${q.id}"),
     )
 }

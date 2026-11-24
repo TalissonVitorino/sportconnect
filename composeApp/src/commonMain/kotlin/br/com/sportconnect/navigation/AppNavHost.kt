@@ -361,19 +361,23 @@ fun AppNavHost(
                     }
                 }
                 composable<Route.Explore> {
-                    ExploreRoute(ExploreActions(openArena = { nav.go(Route.ArenaDetail(it)) }, pickSlot = { goCreate(it) }, openGame = { nav.go(Route.GameDetail(it)) }))
+                    CompositionLocalProvider(LocalSCNavAnimatedScope provides this) {
+                        ExploreRoute(ExploreActions(openArena = { nav.go(Route.ArenaDetail(it)) }, pickSlot = { goCreate(it) }, openGame = { nav.go(Route.GameDetail(it)) }))
+                    }
                 }
                 composable<Route.ArenaDetail>(
                     deepLinks = listOf(navDeepLink<Route.ArenaDetail>(basePath = "https://sportconnect.app/a")),
                 ) { entry ->
-                    ArenaDetailRoute(
-                        entry.toRoute(),
-                        ArenaDetailActions(
-                            back = nav::back,
-                            openSlots = { court, date -> nav.go(Route.SlotPicker(court, date)) },
-                            createGame = { goCreate(it) },
-                        ),
-                    )
+                    CompositionLocalProvider(LocalSCNavAnimatedScope provides this) {
+                        ArenaDetailRoute(
+                            entry.toRoute(),
+                            ArenaDetailActions(
+                                back = nav::back,
+                                openSlots = { court, date -> nav.go(Route.SlotPicker(court, date)) },
+                                createGame = { goCreate(it) },
+                            ),
+                        )
+                    }
                 }
                 composable<Route.SlotPicker> { entry ->
                     SlotPickerRoute(entry.toRoute(), onBack = nav::back, onContinue = { goCreate(it) })
