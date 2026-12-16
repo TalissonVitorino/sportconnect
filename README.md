@@ -23,8 +23,8 @@ O design é a parte mais documentada do projeto: identidade visual, design syste
 | Quero ver… | Onde |
 |---|---|
 | Todas as telas-chave do MVP numa imagem só | [`docs/assets/mockups/00-overview-light.png`](docs/assets/mockups/00-overview-light.png) · [tema escuro](docs/assets/mockups/00-overview-dark.png) |
-| Mockups interativos das telas | [`docs/ui-mockups.html`](docs/ui-mockups.html) ([abrir no navegador](https://htmlpreview.github.io/?https://github.com/TalissonVitorino/sportconnect/blob/main/docs/ui-mockups.html)) |
-| Style guide (cores, tipografia, componentes) | [`docs/style-guide.html`](docs/style-guide.html) ([abrir no navegador](https://htmlpreview.github.io/?https://github.com/TalissonVitorino/sportconnect/blob/main/docs/style-guide.html)) · [PDF](docs/style-guide.pdf) |
+| Mockups interativos das telas | [`docs/ui-mockups.html`](docs/ui-mockups.html) ([abrir online](https://talissonvitorino.github.io/sportconnect/ui-mockups.html)) |
+| Style guide (cores, tipografia, componentes) | [`docs/style-guide.html`](docs/style-guide.html) ([abrir online](https://talissonvitorino.github.io/sportconnect/style-guide.html)) · [PDF](docs/style-guide.pdf) |
 | Identidade visual (marca, cor, tipo, forma, movimento) | [`docs/05-visual-design.md`](docs/05-visual-design.md) |
 | Design system "Placar DS" (componentes `SC*`) | [`docs/06-design-system.md`](docs/06-design-system.md) |
 | Design de cada tela (estados, regras, tokens) | [`docs/10-ui-design.md`](docs/10-ui-design.md) |
