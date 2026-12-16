@@ -11,6 +11,70 @@ estados da reserva, reembolso), as telas do atleta/organizador e da arena — o 
 persistência Postgres, e a decisão do gateway de pagamento (Asaas) já foi tomada. Veja o quadro "Estado atual do projeto"
 mais abaixo e a arquitetura do backend em [`docs/14-arquitetura-backend.md`](docs/14-arquitetura-backend.md).
 
+## Design
+
+O design é a parte mais documentada do projeto: identidade visual, design system, telas e textos. Ideia central da marca:
+**"Fechou o jogo"** — o horário só é confirmado quando todas as cotas estão pagas.
+
+<p align="center">
+  <img src="docs/assets/app-icon.svg" alt="Ícone do SportConnect" width="96">
+</p>
+
+| Quero ver… | Onde |
+|---|---|
+| Todas as telas-chave do MVP numa imagem só | [`docs/assets/mockups/00-overview-light.png`](docs/assets/mockups/00-overview-light.png) · [tema escuro](docs/assets/mockups/00-overview-dark.png) |
+| Mockups interativos das telas | [`docs/ui-mockups.html`](docs/ui-mockups.html) ([abrir no navegador](https://htmlpreview.github.io/?https://github.com/TalissonVitorino/sportconnect/blob/main/docs/ui-mockups.html)) |
+| Style guide (cores, tipografia, componentes) | [`docs/style-guide.html`](docs/style-guide.html) ([abrir no navegador](https://htmlpreview.github.io/?https://github.com/TalissonVitorino/sportconnect/blob/main/docs/style-guide.html)) · [PDF](docs/style-guide.pdf) |
+| Identidade visual (marca, cor, tipo, forma, movimento) | [`docs/05-visual-design.md`](docs/05-visual-design.md) |
+| Design system "Placar DS" (componentes `SC*`) | [`docs/06-design-system.md`](docs/06-design-system.md) |
+| Design de cada tela (estados, regras, tokens) | [`docs/10-ui-design.md`](docs/10-ui-design.md) |
+| Fluxos e wireframes | [`docs/09-ux-design.md`](docs/09-ux-design.md) |
+| Textos do app | [`docs/07-ux-writing.md`](docs/07-ux-writing.md) |
+| Tokens de design (JSON) | [`docs/design-tokens.json`](docs/design-tokens.json) |
+| Logo | [`docs/assets/logo.svg`](docs/assets/logo.svg) · [ícone](docs/assets/app-icon.svg) |
+
+### Telas do fluxo principal
+
+Do jogo marcado ao jogo confirmado: início → buscar quadra → escolher horário → criar jogo → detalhe do rateio →
+pagar com Pix → convite → "Fechou!".
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/mockups/01-home.png" width="180" alt="Início"><br><sub><b>Início</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/02-explore.png" width="180" alt="Buscar quadra"><br><sub><b>Buscar quadra</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/03-slots.png" width="180" alt="Escolher horário"><br><sub><b>Escolher horário</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/04-create.png" width="180" alt="Criar jogo"><br><sub><b>Criar jogo</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/05-game.png" width="180" alt="Rateio do jogo"><br><sub><b>Rateio do jogo</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/mockups/06-pix.png" width="180" alt="Pagar com Pix"><br><sub><b>Pagar com Pix</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/07-invite.png" width="180" alt="Convite"><br><sub><b>Convite</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/08-fechou.png" width="180" alt="Fechou!"><br><sub><b>"Fechou!"</b></sub></td>
+    <td align="center"><img src="docs/assets/mockups/09-arena.png" width="180" alt="Minha Arena"><br><sub><b>Minha Arena</b></sub></td>
+    <td></td>
+  </tr>
+</table>
+
+Painel da arena em tela grande (desktop/web):
+
+<p align="center">
+  <img src="docs/assets/mockups/10-desk.png" width="720" alt="Painel da arena em tela grande">
+</p>
+
+### O app rodando
+
+Capturas renderizadas pelos testes do próprio app (tema claro e escuro), em [`build-screens/`](build-screens/):
+
+<table>
+  <tr>
+    <td align="center"><img src="build-screens/app-home-compact-light.png" width="180" alt="Início, tema claro"><br><sub>Início · claro</sub></td>
+    <td align="center"><img src="build-screens/app-home-compact-dark.png" width="180" alt="Início, tema escuro"><br><sub>Início · escuro</sub></td>
+    <td align="center"><img src="build-screens/app-game-compact-light.png" width="180" alt="Jogo, tema claro"><br><sub>Jogo · claro</sub></td>
+    <td align="center"><img src="build-screens/app-pix-compact-light.png" width="180" alt="Pagamento Pix"><br><sub>Pix</sub></td>
+    <td align="center"><img src="build-screens/app-fechou-compact-light.png" width="180" alt="Fechou!"><br><sub>"Fechou!"</sub></td>
+  </tr>
+</table>
+
 ## Estrutura
 
 ```
