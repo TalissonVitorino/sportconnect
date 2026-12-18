@@ -369,9 +369,8 @@ private fun LazyGridScope.items(
 @Composable
 private fun HomeGameCard(g: HomeGame, state: HomeUiState.Content, actions: HomeActions, section: Section) {
     val j = g.jogo
-    val counts = j.splitCounts(state.now)
     val statusLabel = when (j.status) {
-        StatusReserva.AGUARDANDO_PAGAMENTOS, StatusReserva.RASCUNHO -> stringResource(Res.string.home_card_status_pending, counts.paid + counts.covered, j.numeroVagas)
+        StatusReserva.AGUARDANDO_PAGAMENTOS, StatusReserva.RASCUNHO -> stringResource(Res.string.home_card_status_pending)
         StatusReserva.CONFIRMADO -> stringResource(Res.string.home_card_status_confirmed)
         else -> null
     }

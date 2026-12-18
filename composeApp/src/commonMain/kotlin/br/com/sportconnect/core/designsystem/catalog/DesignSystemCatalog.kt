@@ -443,7 +443,7 @@ private fun GameCardsSection() {
                 courtName = "Quadra 2",
                 dateTimeLabel = "Sáb, 21/11 · 19h–20h",
                 status = SCReservationTone.AwaitingPayment,
-                statusLabel = "Pré-reserva · 8 de 12 pagas",
+                statusLabel = "Pré-reserva",
                 paidCount = 8,
                 totalShares = 12,
                 shareValue = Money(2000),

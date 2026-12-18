@@ -203,9 +203,8 @@ private fun weekStart(d: LocalDate): LocalDate = d.minus(DatePeriod(days = (d.da
 @Composable
 private fun MyGameCard(j: Jogo, state: MyGamesUiState, actions: MyGamesActions, @Suppress("UNUSED_PARAMETER") wc: WidthClass) {
     val organizer = j.organizadorId == state.userId
-    val counts = j.splitCounts(state.now)
     val statusLabel = if (j.status == StatusReserva.AGUARDANDO_PAGAMENTOS) {
-        stringResource(Res.string.home_card_status_pending, counts.paid + counts.covered, j.numeroVagas)
+        stringResource(Res.string.home_card_status_pending)
     } else stringResource(j.status.labelRes)
     Column {
         SCGameCard(

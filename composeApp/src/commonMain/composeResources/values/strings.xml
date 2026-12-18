@@ -126,7 +126,7 @@
     <string name="home_section_next_games">Seus próximos jogos</string>
     <string name="home_section_pending_payment">Falta pagar</string>
     <string name="home_section_open_games">Jogos com vaga perto de você</string>
-    <string name="home_card_status_pending">Pré-reserva · %1$d de %2$d pagas</string>
+    <string name="home_card_status_pending">Pré-reserva</string>
     <string name="home_card_status_confirmed">Confirmado</string>
     <string name="home_card_deadline">Prazo: %1$s</string>
     <string name="home_pay_now">Pagar minha cota</string>

@@ -148,8 +148,8 @@ fun SCGameCard(
                         processing = game.processingCount,
                         variant = SCSplitProgressVariant.Compact,
                         expired = game.status == SCReservationTone.Expired,
-                        // O selo contextual ja traz "8 de 12 pagas": nao repete o rotulo da barra.
-                        showLabel = game.statusLabel == null,
+                        // O selo agora so diz o estado ("Pre-reserva"); a contagem "8 de 12" vive aqui, na barra.
+                        showLabel = game.status == SCReservationTone.AwaitingPayment,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
