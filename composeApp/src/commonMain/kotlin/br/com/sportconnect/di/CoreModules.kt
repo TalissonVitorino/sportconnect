@@ -84,7 +84,8 @@ val dataModule = module {
     single { InMemoryAnalyticsTracker() } bind AnalyticsTracker::class
     single { FakeArenaRepository(get()) } bind ArenaRepository::class
     single { FakeGameRepository(get()) } bind GameRepository::class
-    single { FakeAuthRepository(get(), get(), get(), get()) } bind AuthRepository::class
+    // Demo sem SMS: aceita qualquer codigo de 6 digitos. Remover ao trocar por Ktor + servidor real.
+    single { FakeAuthRepository(get(), get(), get(), get(), aceitaQualquerCodigo = true) } bind AuthRepository::class
     single { FakePaymentGateway(get(), get(APP_SCOPE)) } bind PaymentGateway::class
 }
 

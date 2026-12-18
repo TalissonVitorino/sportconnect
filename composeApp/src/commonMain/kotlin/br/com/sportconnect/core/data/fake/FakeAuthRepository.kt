@@ -23,12 +23,15 @@ import kotlin.time.Instant
  * - Com [prefs] (app): restaura a sessao salva; numa instalacao nova comeca deslogado, entao o fluxo
  *   real e Onboarding -> Entrar com celular -> Home. Toda troca de usuario e salva.
  * - Regras do US-002: codigo vale 10 min; 5 erros seguidos bloqueiam por 15 min.
+ * - [aceitaQualquerCodigo]: so para a demo do app, onde nenhum SMS chega. Aceita qualquer codigo de
+ *   6 digitos. Fica desligado por padrao para os testes continuarem validando o codigo de verdade.
  */
 class FakeAuthRepository(
     seed: DemoData,
     private val analytics: AnalyticsTracker,
     private val clock: Clock,
     private val prefs: AppPreferences? = null,
+    private val aceitaQualquerCodigo: Boolean = false,
 ) : AuthRepository {
     private val usuarios = seed.usuarios.associateBy { it.id }.toMutableMap()
     private val _current = MutableStateFlow(initialUser(seed))
@@ -73,7 +76,7 @@ class FakeAuthRepository(
             analytics.track(AnalyticsEvents.OTP_FALHOU, mapOf("motivo" to "expirado"))
             return Result.failure(AuthFailure.CodeExpired())
         }
-        if (codigo != CODIGO_OTP_DEMO) {
+        if (!codigoValido(codigo)) {
             tentativas++
             if (tentativas >= AuthRules.MAX_TENTATIVAS) {
                 val ate = clock.now() + AuthRules.BLOQUEIO_MIN.minutes
@@ -107,6 +110,9 @@ class FakeAuthRepository(
         return Result.success(usuario)
     }
 
+    private fun codigoValido(codigo: String): Boolean =
+        codigo == CODIGO_OTP_DEMO || (aceitaQualquerCodigo && codigo.length == 6 && codigo.all { it.isDigit() })
+
     private fun bloqueio(): AuthFailure.TooManyAttempts? {
         val ate = bloqueadoAte ?: return null
         if (clock.now() >= ate) {
@@ -136,7 +142,7 @@ class FakeAuthRepository(
         if (otpCelular != digitos) return Result.failure(AuthFailure.CodeExpired())
         val enviado = otpEnviadoEm
         if (enviado != null && clock.now() - enviado > AuthRules.OTP_VALIDADE_MIN.minutes) return Result.failure(AuthFailure.CodeExpired())
-        if (codigo != CODIGO_OTP_DEMO) {
+        if (!codigoValido(codigo)) {
             tentativas++
             if (tentativas >= AuthRules.MAX_TENTATIVAS) {
                 val ate = clock.now() + AuthRules.BLOQUEIO_MIN.minutes
