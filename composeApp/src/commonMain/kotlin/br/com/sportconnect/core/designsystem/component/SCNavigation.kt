@@ -92,7 +92,7 @@ fun SCBottomNav(
     modifier: Modifier = Modifier,
 ) {
     val c = SportConnectTheme.colors
-    NavigationBar(modifier = modifier, containerColor = c.surfaceContainer, tonalElevation = 0.dp) {
+    NavigationBar(modifier = modifier, containerColor = c.surface, tonalElevation = 0.dp) {
         items.forEach { item ->
             val selected = item.route == selectedRoute
             NavigationBarItem(
@@ -126,7 +126,7 @@ fun SCNavigationRail(
     val c = SportConnectTheme.colors
     NavigationRail(
         modifier = modifier,
-        containerColor = c.surfaceContainer,
+        containerColor = c.surface,
         header = header?.let { h -> { Box(Modifier.padding(top = 12.dp, bottom = 8.dp)) { h() } } },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
