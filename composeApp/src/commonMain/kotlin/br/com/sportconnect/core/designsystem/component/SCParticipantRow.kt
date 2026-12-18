@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -162,7 +161,7 @@ fun SCOpenSpotRow(
                 drawCircle(
                     outline,
                     radius = size.minDimension / 2 - 1.dp.toPx(),
-                    style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
+                    style = Stroke(1.5.dp.toPx()),
                 )
             },
             contentAlignment = Alignment.Center,

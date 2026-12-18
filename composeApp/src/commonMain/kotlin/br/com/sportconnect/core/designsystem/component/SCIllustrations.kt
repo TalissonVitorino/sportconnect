@@ -28,18 +28,6 @@ fun SCCourtPlaceholder(sport: Sport, modifier: Modifier = Modifier) {
     val sc = SportConnectTheme.extendedColors.sport(sport)
     Canvas(modifier) {
         drawRect(sc.container)
-        // microtextura de pontos (dry-fit) a 8%
-        val dot = 10.dp.toPx()
-        var y = dot / 2
-        var row = 0
-        while (y < size.height) {
-            var x = if (row % 2 == 0) dot / 2 else dot
-            while (x < size.width) {
-                drawCircle(sc.onContainer.copy(alpha = 0.08f), 1.dp.toPx(), Offset(x, y))
-                x += dot
-            }
-            y += dot; row++
-        }
         drawCourtLines(sport, sc.onContainer.copy(alpha = 0.55f), inset = 0.14f)
     }
 }

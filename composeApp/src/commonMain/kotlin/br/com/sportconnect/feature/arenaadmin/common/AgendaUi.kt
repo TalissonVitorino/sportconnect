@@ -35,7 +35,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -69,7 +68,7 @@ data class AgendaVisual(
     val container: Color,
     val content: Color,
     val icon: ImageVector,
-    val dashedBorder: Color? = null,
+    val outlineBorder: Color? = null,
     val solidBorder: Color? = null,
     val hatch: Color? = null,
 )
@@ -79,7 +78,7 @@ fun AgendaCellStatus.visual(): AgendaVisual {
     val c = SportConnectTheme.colors
     val ext = SportConnectTheme.extendedColors
     return when (this) {
-        AgendaCellStatus.Free -> AgendaVisual(c.surfaceContainerLowest, c.onSurfaceVariant, Icons.Rounded.CheckBoxOutlineBlank, dashedBorder = c.outline)
+        AgendaCellStatus.Free -> AgendaVisual(c.surfaceContainerLowest, c.onSurfaceVariant, Icons.Rounded.CheckBoxOutlineBlank, outlineBorder = c.outline)
         AgendaCellStatus.Confirmed, AgendaCellStatus.External -> ext.reservation(SCReservationTone.Confirmed).let {
             AgendaVisual(it.container, it.content, Icons.Rounded.CheckCircle)
         }
@@ -124,12 +123,12 @@ fun AgendaCellUi.accessibleLabel(courtName: String): String {
     return stringResource(Res.string.aadm_cd_cell, courtName, rangeLabel, extra)
 }
 
-private fun Modifier.dashedBorder(color: Color, radius: Float) = drawBehind {
+private fun Modifier.outlineBorder(color: Color, radius: Float) = drawBehind {
     val stroke = 1.dp.toPx()
     drawRoundRect(
         color = color,
         cornerRadius = CornerRadius(12.dp.toPx() + radius * 0f),
-        style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
+        style = Stroke(width = stroke),
     )
 }
 
@@ -163,7 +162,7 @@ fun AgendaCellBlock(
             .clip(SCShape.control)
             .background(v.container)
             .then(if (v.hatch != null) Modifier.scHatch(v.hatch) else Modifier)
-            .then(if (v.dashedBorder != null) Modifier.dashedBorder(v.dashedBorder, radiusPx * 2) else Modifier)
+            .then(if (v.outlineBorder != null) Modifier.outlineBorder(v.outlineBorder, radiusPx * 2) else Modifier)
             .then(if (selected) Modifier.border(2.dp, c.primary, SCShape.control) else Modifier)
             .then(if (clickable) Modifier.clickable(role = Role.Button) { onClick(cell) } else Modifier)
             .clearAndSetSemantics {

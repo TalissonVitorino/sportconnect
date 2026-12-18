@@ -39,8 +39,9 @@ import org.jetbrains.compose.resources.stringResource
 enum class SCSportChipVariant { Tag, Filter, Compact }
 
 /**
- * Chip de esporte (06 §5.3). O nome do esporte e sempre texto (ou contentDescription no Compact);
- * cor e icone sao reforco. Cores de esporte so identificam esporte — nunca status.
+ * Chip de esporte (06 §5.3). O nome do esporte e sempre texto (ou contentDescription no Compact).
+ * A cor do esporte e um TOQUE: fica so no icone (reforco), nunca enchendo o fundo do chip —
+ * o fundo e neutro. Cores de esporte so identificam esporte — nunca status.
  * `Filter` e um checkbox acessivel (Role.Checkbox) com area de toque de 48dp.
  */
 @Composable
@@ -63,27 +64,22 @@ fun SCSportChip(
             modifier = modifier
                 .size(32.dp)
                 .clip(SCShape.full)
-                .background(sc.container)
+                .background(c.surfaceContainerHighest)
                 .semantics { contentDescription = cd },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(sport.icon, contentDescription = null, tint = sc.onContainer, modifier = Modifier.size(20.dp))
+            Icon(sport.icon, contentDescription = null, tint = sc.accent, modifier = Modifier.size(20.dp))
         }
         return
     }
 
     val isFilter = variant == SCSportChipVariant.Filter
     val container = when {
-        !isFilter -> sc.container
-        selected -> sc.container
-        else -> c.surfaceContainerLowest
+        isFilter && !selected -> c.surfaceContainerLowest
+        else -> c.surfaceContainerHighest
     }
-    val contentColor = when {
-        !isFilter -> sc.onContainer
-        selected -> sc.onContainer
-        else -> c.onSurfaceVariant
-    }
-    val iconTint = if (isFilter && !selected) sc.accent else sc.onContainer
+    val contentColor = c.onSurface
+    val iconTint = sc.accent
     val borderMod = when {
         isFilter && selected -> Modifier.border(2.dp, sc.accent, SCShape.chip)
         isFilter -> Modifier.border(1.dp, c.outline, SCShape.chip)
@@ -123,7 +119,7 @@ fun SCSportChip(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (isFilter && selected) {
-                Icon(Icons.Rounded.Check, contentDescription = null, tint = sc.onContainer, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Check, contentDescription = null, tint = sc.accent, modifier = Modifier.size(18.dp))
             }
             Icon(sport.icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
             Text(label, style = MaterialTheme.typography.labelMedium, color = contentColor, maxLines = 1)

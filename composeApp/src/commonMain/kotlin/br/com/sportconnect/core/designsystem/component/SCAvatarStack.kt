@@ -116,7 +116,7 @@ fun SCAvatarStack(
             Box(
                 Modifier
                     .size(size)
-                    .border(2.dp, if (paymentAware && p.paid) c.primary else c.surfaceContainerLowest, SCShape.full)
+                    .border(2.dp, c.surfaceContainerLowest, SCShape.full)
                     .padding(2.dp),
             ) {
                 SCAvatar(p, size = size - 4.dp)
