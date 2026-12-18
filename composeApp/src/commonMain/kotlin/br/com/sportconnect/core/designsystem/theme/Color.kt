@@ -106,7 +106,7 @@ internal object SCPalette {
 val SCLightColorScheme: ColorScheme = lightColorScheme(
     primary = Color(0xFF006D31),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF27F37A),
+    primaryContainer = Color(0xFF34BE6E),
     onPrimaryContainer = Color(0xFF002107),
     inversePrimary = Color(0xFF00E46E),
     secondary = Color(0xFF9E4200),
@@ -305,7 +305,7 @@ val SCDarkExtendedColors = SCExtendedColors(
     sports = DarkSports,
     reservations = mapOf(
         SCReservationTone.AwaitingPayment to SCToneColors(Color(0xFF5E4100), Color(0xFFFFDEAE)),
-        SCReservationTone.Confirmed to SCToneColors(Color(0xFF005235), Color(0xFF72FBBD)),
+        SCReservationTone.Confirmed to SCToneColors(Color(0xFF004A30), Color(0xFF58D99F)),
         SCReservationTone.Cancelled to SCToneColors(Color(0xFF93001A), Color(0xFFFFDAD6)),
         SCReservationTone.Expired to SCToneColors(Color(0xFF323632), Color(0xFFBDCAC0)),
         SCReservationTone.Completed to SCToneColors(Color(0xFF00429B), Color(0xFFDFE0FF)),
