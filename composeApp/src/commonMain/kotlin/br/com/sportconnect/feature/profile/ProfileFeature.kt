@@ -71,6 +71,7 @@ import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CreditCard
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Notifications
@@ -161,6 +162,7 @@ import br.com.sportconnect.resources.profile_privacy
 import br.com.sportconnect.resources.profile_saved_cards
 import br.com.sportconnect.resources.profile_sports
 import br.com.sportconnect.resources.profile_support
+import br.com.sportconnect.resources.profile_terms
 import br.com.sportconnect.resources.profile_title
 import br.com.sportconnect.resources.profile_use_as
 import br.com.sportconnect.resources.profile_version
@@ -252,6 +254,7 @@ data class ProfileActions(
     val savedCards: () -> Unit = {},
     val privacy: () -> Unit = {},
     val support: () -> Unit = {},
+    val terms: () -> Unit = {},
 )
 
 @Composable
@@ -361,6 +364,7 @@ fun ProfileScreen(
                 ProfileItem(Icons.Rounded.CreditCard, stringResource(Res.string.profile_saved_cards), "saved_cards", actions.savedCards)
                 ProfileItem(Icons.Rounded.PrivacyTip, stringResource(Res.string.profile_privacy), "privacy", actions.privacy)
                 ProfileItem(Icons.AutoMirrored.Rounded.HelpOutline, stringResource(Res.string.profile_support), "support", actions.support)
+                ProfileItem(Icons.Rounded.Description, stringResource(Res.string.profile_terms), "terms", actions.terms)
                 Spacer(Modifier.height(16.dp))
                 if (!state.hasArenaRole) {
                     SCButton(

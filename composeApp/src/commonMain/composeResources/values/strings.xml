@@ -402,6 +402,7 @@
     <string name="profile_attendance">Presença: %1$s dos jogos</string>
     <string name="profile_version">Versão %1$s</string>
     <string name="profile_support">Falar com o suporte</string>
+    <string name="profile_terms">Termos de Uso e Privacidade</string>
 
     <!-- 4. Mensagens de erro -->
     <string name="error_slot_taken_title">Esse horário acabou de ser reservado</string>

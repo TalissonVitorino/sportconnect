@@ -469,6 +469,7 @@ fun AppNavHost(
                             savedCards = { nav.go(Route.SavedCards) },
                             privacy = { nav.go(Route.ProfilePrivacy) },
                             support = { nav.go(Route.Support) },
+                            terms = { nav.go(Route.Legal(LegalDoc.Terms.name)) },
                         ),
                         vm = profileVm,
                     )
