@@ -273,9 +273,9 @@ private fun HomeTopBar(firstName: String, unread: Int, onNotifications: () -> Un
                             )
                         }
                     },
-                ) { Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(24.dp)) }
+                ) { Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(30.dp)) }
             } else {
-                Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(24.dp))
+                Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(30.dp))
             }
         }
     }
