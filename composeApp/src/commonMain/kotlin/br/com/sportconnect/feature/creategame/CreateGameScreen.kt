@@ -78,6 +78,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -114,7 +115,6 @@ import br.com.sportconnect.feature.common.widthClassOf
 import br.com.sportconnect.navigation.Route
 import br.com.sportconnect.resources.Res
 import br.com.sportconnect.resources.arena_detail_cancellation_policy
-import br.com.sportconnect.resources.auth_terms
 import br.com.sportconnect.resources.cd_decrease_spots
 import br.com.sportconnect.resources.cd_increase_spots
 import br.com.sportconnect.resources.cd_info_rule
@@ -146,14 +146,14 @@ import br.com.sportconnect.resources.game_create_guarantee_title
 import br.com.sportconnect.resources.game_create_name_label
 import br.com.sportconnect.resources.game_create_name_placeholder
 import br.com.sportconnect.resources.game_create_pay_and_hold_cta
-import br.com.sportconnect.resources.game_create_pay_and_hold_note
 import br.com.sportconnect.resources.game_create_resplit_cap_helper
 import br.com.sportconnect.resources.game_create_resplit_cap_label
+import br.com.sportconnect.resources.game_create_edit_rule
 import br.com.sportconnect.resources.game_create_review_court_line
+import br.com.sportconnect.resources.game_create_review_court_when_hold
 import br.com.sportconnect.resources.game_create_review_deadline
 import br.com.sportconnect.resources.game_create_review_each_share
 import br.com.sportconnect.resources.game_create_review_pay_now
-import br.com.sportconnect.resources.game_create_review_rule
 import br.com.sportconnect.resources.game_create_review_spots_line
 import br.com.sportconnect.resources.game_create_review_title
 import br.com.sportconnect.resources.game_create_review_your_share
@@ -260,13 +260,6 @@ fun CreateGameScreen(
             bottomBar = {
                 BottomActionBar {
                     if (state.step == CreateStep.Review) {
-                        state.hold?.let {
-                            Text(
-                                stringResource(Res.string.game_create_pay_and_hold_note, PtBrFormat.relative(it, state.now)),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = c.onSurfaceVariant,
-                            )
-                        }
                         SCButton(
                             stringResource(Res.string.game_create_pay_and_hold_cta),
                             onNext,
@@ -276,7 +269,6 @@ fun CreateGameScreen(
                             enabled = state.canContinue,
                             modifier = Modifier.testTag("create_pay_and_hold"),
                         )
-                        Text(stringResource(Res.string.auth_terms), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
                     } else {
                         SCButton(
                             stringResource(Res.string.common_continue),
@@ -295,7 +287,7 @@ fun CreateGameScreen(
                 Row(Modifier.widthIn(max = maxW).fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Column(
                         Modifier.weight(7f).fillMaxSize().verticalScroll(rememberScrollState())
-                            .padding(horizontal = if (wc == WidthClass.Compact) 16.dp else 24.dp),
+                            .padding(horizontal = if (wc == WidthClass.Compact) 12.dp else 24.dp),
                     ) {
                         Stepper(state.step, onGoTo, wide = wc != WidthClass.Compact)
                         Spacer(Modifier.height(16.dp))
@@ -303,9 +295,9 @@ fun CreateGameScreen(
                             Column {
                                 when (step) {
                                     CreateStep.Court -> CourtStep(state, actions, onSport, onName)
-                                    CreateStep.Split -> SplitStep(state, onInc, onDec)
+                                    CreateStep.Split -> SplitStep(state, onInc, onDec, onOpenSpots)
                                     CreateStep.Rule -> RuleStep(state, onRule, onGuarantee, onCap)
-                                    CreateStep.Review -> ReviewStep(state, onGoTo, onOpenSpots)
+                                    CreateStep.Review -> ReviewStep(state, onGoTo)
                                 }
                             }
                         }
@@ -502,7 +494,7 @@ private fun CourtStep(
 }
 
 @Composable
-private fun SplitStep(state: CreateGameUiState, onInc: () -> Unit, onDec: () -> Unit) {
+private fun SplitStep(state: CreateGameUiState, onInc: () -> Unit, onDec: () -> Unit, onOpenSpots: (Boolean) -> Unit) {
     val c = SportConnectTheme.colors
     val t = MaterialTheme.typography
     val r = state.rateio ?: return
@@ -568,6 +560,18 @@ private fun SplitStep(state: CreateGameUiState, onInc: () -> Unit, onDec: () -> 
     }
     Spacer(Modifier.height(4.dp))
     Text(stringResource(Res.string.game_create_deadline_helper), style = t.bodySmall, color = c.onSurfaceVariant)
+    // T3 (US-100): abrir as vagas restantes para avulsos — decisao fica aqui, junto do numero de vagas.
+    Spacer(Modifier.height(24.dp))
+    Row(
+        Modifier.fillMaxWidth().toggleable(value = state.openSpots, role = Role.Switch, onValueChange = onOpenSpots).testTag("create_open_spots"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(stringResource(Res.string.game_create_open_spots), style = t.titleSmall, color = c.onSurface)
+            Text(stringResource(Res.string.game_create_open_spots_help), style = t.bodySmall, color = c.onSurfaceVariant)
+        }
+        Switch(checked = state.openSpots, onCheckedChange = null)
+    }
 }
 
 @Composable
@@ -669,6 +673,15 @@ private fun RuleStep(
             )
         }
     }
+    // Politica de cancelamento (antes ficava na tela de confirmacao): reunida aqui com as outras regras.
+    Spacer(Modifier.height(24.dp))
+    Text(stringResource(Res.string.arena_detail_cancellation_policy), style = t.titleSmall, color = c.onSurface)
+    Spacer(Modifier.height(4.dp))
+    Text(
+        "Cancelamento grátis até ${state.arena?.janelaCancelamentoHoras ?: 24}h antes do jogo. Depois disso, só a arena pode cancelar.",
+        style = t.bodyMedium,
+        color = c.onSurfaceVariant,
+    )
     info?.let { opt ->
         val (title, body) = when (opt) {
             RuleOption.Covers -> Res.string.game_create_rule_covers_title to Res.string.game_create_rule_covers_body
@@ -841,31 +854,49 @@ private fun ReviewBreakdown(state: CreateGameUiState) {
 }
 
 @Composable
-private fun ReviewStep(state: CreateGameUiState, onGoTo: (CreateStep) -> Unit, onOpenSpots: (Boolean) -> Unit = {}) {
+private fun ReviewStep(state: CreateGameUiState, onGoTo: (CreateStep) -> Unit) {
     val c = SportConnectTheme.colors
     val t = MaterialTheme.typography
     val slot = state.slot ?: return
     val sport = state.sport ?: return
     Text(stringResource(Res.string.game_create_review_title), style = t.headlineSmall, color = c.onSurface, modifier = Modifier.semantics { heading() })
     Spacer(Modifier.height(16.dp))
-    SCSportChip(sport)
-    Spacer(Modifier.height(8.dp))
-    Text(state.name.ifBlank { "${sport.label()} · ${state.arena?.nome.orEmpty()}" }, style = t.headlineSmall, color = c.onSurface)
-    Text("${state.arena?.nome.orEmpty()} · ${state.quadra?.nome.orEmpty()}", style = t.bodyMedium, color = c.onSurfaceVariant)
+    // Identidade do jogo, compacta: esporte + nome + editar na mesma linha.
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(PtBrFormat.dateTimeRange(slot.inicio, slot.fim), style = t.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.weight(1f))
+        SCSportChip(sport, variant = SCSportChipVariant.Compact)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            state.name.ifBlank { "${sport.label()} · ${state.arena?.nome.orEmpty()}" },
+            style = t.titleMedium, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
         SCButton(stringResource(Res.string.common_edit), { onGoTo(CreateStep.Court) }, variant = SCButtonVariant.Text, size = SCButtonSize.Small, leadingIcon = Icons.Rounded.Edit)
     }
     Spacer(Modifier.height(16.dp))
+    // Card de pagamento: abre com o detalhe da quadra/horario (onde e ate quando fica pre-reservado).
     Column(
         Modifier.fillMaxWidth().background(c.surfaceContainerLowest, MaterialTheme.shapes.large)
             .border(1.dp, c.outlineVariant, MaterialTheme.shapes.large).padding(16.dp),
-    ) { ReviewBreakdown(state) }
+    ) {
+        Text("${state.arena?.nome.orEmpty()} · ${state.quadra?.nome.orEmpty()}", style = t.titleSmall, color = c.onSurface)
+        Spacer(Modifier.height(2.dp))
+        Text(
+            state.hold?.let {
+                stringResource(Res.string.game_create_review_court_when_hold, PtBrFormat.dateTimeRange(slot.inicio, slot.fim), PtBrFormat.relative(it, state.now))
+            } ?: PtBrFormat.dateTimeRange(slot.inicio, slot.fim),
+            style = t.bodySmall, color = c.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(12.dp))
+        HorizontalDivider(color = c.outlineVariant)
+        Spacer(Modifier.height(12.dp))
+        ReviewBreakdown(state)
+    }
     Spacer(Modifier.height(16.dp))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(Res.string.game_create_review_rule, ruleTitle(state.rule)), style = t.titleSmall, color = c.onSurface, modifier = Modifier.weight(1f))
+    // Regra escolhida, curta, com "Editar regra" pequeno embaixo.
+    Column {
+        Text(ruleTitle(state.rule), style = t.titleSmall, color = c.onSurface)
         SCButton(
-            stringResource(Res.string.common_edit),
+            stringResource(Res.string.game_create_edit_rule),
             { onGoTo(CreateStep.Rule) },
             variant = SCButtonVariant.Text,
             size = SCButtonSize.Small,
@@ -880,24 +911,4 @@ private fun ReviewStep(state: CreateGameUiState, onGoTo: (CreateStep) -> Unit, o
         Spacer(Modifier.height(12.dp))
         Text(stringResource(Res.string.game_create_review_deadline, PtBrFormat.relative(it, state.now)), style = t.bodyMedium, color = c.onSurface)
     }
-    // T3 (US-100): abrir vagas restantes para avulsos.
-    Spacer(Modifier.height(16.dp))
-    Row(
-        Modifier.fillMaxWidth().toggleable(value = state.openSpots, role = Role.Switch, onValueChange = onOpenSpots).testTag("create_open_spots"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(stringResource(Res.string.game_create_open_spots), style = t.titleSmall, color = c.onSurface)
-            Text(stringResource(Res.string.game_create_open_spots_help), style = t.bodySmall, color = c.onSurfaceVariant)
-        }
-        Switch(checked = state.openSpots, onCheckedChange = null)
-    }
-    Spacer(Modifier.height(16.dp))
-    Text(stringResource(Res.string.arena_detail_cancellation_policy), style = t.titleSmall, color = c.onSurface)
-    Spacer(Modifier.height(4.dp))
-    Text(
-        "Cancelamento grátis até ${state.arena?.janelaCancelamentoHoras ?: 24}h antes do jogo. Depois disso, só a arena pode cancelar.",
-        style = t.bodyMedium,
-        color = c.onSurfaceVariant,
-    )
 }

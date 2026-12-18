@@ -624,6 +624,8 @@
     <string name="game_create_review_your_share">Sua cota</string>
     <string name="game_create_review_pay_now">Você paga agora</string>
     <string name="game_create_review_rule">Regra: %1$s</string>
+    <string name="game_create_edit_rule">Editar regra</string>
+    <string name="game_create_review_court_when_hold">%1$s · pré-reservada até %2$s</string>
     <string name="game_create_review_deadline">Prazo das cotas: %1$s</string>
     <string name="game_create_pay_and_hold_cta">Pagar e pré-reservar</string>
     <string name="game_create_pay_and_hold_note">Você paga sua cota agora e o horário fica pré-reservado até %1$s.</string>
