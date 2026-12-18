@@ -17,7 +17,17 @@ import br.com.sportconnect.core.designsystem.component.SCButtonSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,11 +59,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -189,17 +197,31 @@ fun HomeScreen(
                 // Medium/expanded: o FAB vira item da rail (casca de navegacao).
                 if (state is HomeUiState.Content && wc == WidthClass.Compact) {
                     val createLabel = stringResource(Res.string.home_cta_create_game)
-                    ExtendedFloatingActionButton(
-                        text = { Text(stringResource(Res.string.home_cta_create_game), style = MaterialTheme.typography.labelLarge) },
-                        icon = { Icon(Icons.Rounded.Add, null) },
+                    // Pilula compacta (menos chamativa que o FAB estendido): icone + rotulo colados por um gap curto.
+                    Surface(
                         onClick = actions.createGame,
-                        expanded = expandedFab,
-                        containerColor = c.primaryContainer,
-                        contentColor = c.onPrimaryContainer,
                         shape = MaterialTheme.shapes.extraLarge,
+                        color = c.primaryContainer,
+                        contentColor = c.onPrimaryContainer,
+                        shadowElevation = 3.dp,
                         // A4: nome acessivel explicito (com o rotulo recolhido ao rolar, a web ficava sem nome).
                         modifier = Modifier.semantics { contentDescription = createLabel }.testTag("home_fab_create_game"),
-                    )
+                    ) {
+                        Row(
+                            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
+                            AnimatedVisibility(
+                                visible = expandedFab,
+                                enter = expandHorizontally() + fadeIn(),
+                                exit = shrinkHorizontally() + fadeOut(),
+                            ) {
+                                Text(createLabel, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                            }
+                        }
+                    }
                 }
             },
         ) { padding ->
@@ -233,12 +255,27 @@ private fun HomeTopBar(firstName: String, unread: Int, onNotifications: () -> Un
             modifier = Modifier.weight(1f).testTag("home_greeting").semantics { heading() },
         )
         IconButton(onClick = onNotifications, modifier = Modifier.testTag("home_notifications").semantics { contentDescription = cd }) {
+            // Mesmo sino e mesma bolinha nos dois temas (cores do tema claro): sino em contorno dourado + bolinha vermelha compacta.
+            val bellTint = Color(0xFFC9960A)
             if (unread > 0) {
-                BadgedBox(badge = { Badge(containerColor = c.error, contentColor = c.onError) { Text(unread.toString()) } }) {
-                    Icon(Icons.Rounded.Notifications, null, tint = c.onSurfaceVariant)
-                }
+                BadgedBox(
+                    badge = {
+                        Box(
+                            Modifier.size(10.dp).background(Color(0xFFBF0025), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                if (unread > 9) "9+" else unread.toString(),
+                                color = Color(0xFFFFFFFF),
+                                fontSize = 7.sp,
+                                lineHeight = 7.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    },
+                ) { Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(24.dp)) }
             } else {
-                Icon(Icons.Rounded.Notifications, null, tint = c.onSurfaceVariant)
+                Icon(Icons.Outlined.Notifications, null, tint = bellTint, modifier = Modifier.size(24.dp))
             }
         }
     }
